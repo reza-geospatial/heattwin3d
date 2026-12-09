@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **QGIS plugin (experimental):** new `qgis_plugin/heattwin3d_qgis/` for QGIS 3.34+. Adds the LoD2 tileset as a
+  tiled scene layer and the building footprints with their heat attributes, coloured with the web viewer's
+  classes in 2D and extruded and coloured in the 3D map view (QGIS cannot style 3D Tiles by metadata).
+  Preset for the public Ehingen (Donau) model; headless self-check `qgis_plugin/check_plugin.py`.
+- **`heattwin3d footprints`:** new attribute `height_m` (height of the building mesh) for extrusion.
+
 ## v0.3.3 – 2026-12-06
 
 - **Cesium Sandcastle example:** new `examples/sandcastle/` with a self-contained Sandcastle that streams the

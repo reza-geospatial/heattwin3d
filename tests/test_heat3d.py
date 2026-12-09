@@ -168,6 +168,8 @@ def test_search_index_and_footprints(tmp_path):
     for f in gj["features"]:
         g = shape(f["geometry"])
         assert g.is_valid and g.area > 0 and "specific_heat_kwh_m2a" in f["properties"]
+    heights = {f["properties"]["building_id"]: f["properties"]["height_m"] for f in gj["features"]}
+    assert 2.5 < min(heights.values()) and max(heights.values()) < 15, heights
     # bbox filter: a box far away keeps nothing
     assert cli_main(["footprints", "--lod2", str(lod2), "--out", str(fp), "--bbox", "0,0,1,1"]) == 0
     assert json.loads(fp.read_text(encoding="utf-8"))["features"] == []

@@ -1,0 +1,22 @@
+[general]
+name=HeatTwin3D
+qgisMinimumVersion=3.34
+description=Load a HeatTwin3D 3D heat-planning city model (OGC 3D Tiles 1.1) into QGIS, with building heat demand as styled 2D and 3D layers.
+about=HeatTwin3D is an open 3D digital twin for municipal heat planning (kommunale Wärmeplanung) on OGC 3D Tiles 1.1.
+    QGIS draws 3D Tiles as geometry only and cannot colour them by their metadata (EXT_structural_metadata).
+    This plugin adds the LoD2 tileset as a tiled scene layer and the same buildings as footprints with their
+    heat-planning attributes (specific and absolute heat demand, function, confidence, height), coloured like
+    the HeatTwin3D web viewer in the 2D map and extruded in the 3D map view.
+    Default data: public model of Ehingen (Donau), Baden-Württemberg. Your own city: build it with the
+    heattwin3d command-line tool (pip install heattwin3d), then point the plugin at your files.
+version=0.1.0
+author=Reza Mohammadi, Stuttgart Digital Technology
+email=TODO-set-maintainer-email@example.org
+homepage=https://reza-geospatial.github.io/heattwin3d/
+repository=https://github.com/reza-geospatial/heattwin3d
+tracker=https://github.com/reza-geospatial/heattwin3d/issues
+tags=3d tiles,cesium,heat planning,waermeplanung,digital twin,lod2,citygml,energy
+category=Web
+icon=icon.svg
+experimental=True
+deprecated=False

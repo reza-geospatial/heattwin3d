@@ -5,6 +5,7 @@ photogrammetry mesh in CesiumJS (classification, ``ClassificationType.CESIUM_3D_
 
 The footprint of a building is the union of its triangles projected to the ground plane (walls project to
 lines, roofs to the outline), so L- and U-shaped buildings keep their shape. Coordinates are WGS84 degrees.
+``height_m`` is the height of the building mesh (lowest to highest vertex).
 """
 from __future__ import annotations
 
@@ -40,7 +41,7 @@ def build_footprints(lod2_dir: Path | str, out: Path | str, bbox: tuple[float, f
         tab = read_property_table(js, binary, 0, [f for f in FIELDS if f != "confidence"] + ["confidence"])
         m = np.array(leaf["transform"]).reshape(4, 4).T
         ve = enu @ m[:3, :3].T + m[:3, 3]
-        x, y, _ = to_utm.transform(ve[:, 0], ve[:, 1], ve[:, 2])
+        x, y, z = to_utm.transform(ve[:, 0], ve[:, 1], ve[:, 2])
         xy = np.column_stack([x, y])
         tri_f = fid[idx[:, 0]]
         tris = shapely.polygons(xy[idx])
@@ -58,6 +59,8 @@ def build_footprints(lod2_dir: Path | str, out: Path | str, bbox: tuple[float, f
                 continue
             g = shapely.ops.transform(lambda a, b, z=None: to_wgs.transform(a, b), geom)
             props = {k: _py(tab[k][int(f)]) for k in FIELDS if k in tab}
+            zf = z[idx[tri_f == f].ravel()]
+            props["height_m"] = _py(zf.max() - zf.min())   # mesh height, for extrusion in QGIS / 2.5D maps
             feats.append({"type": "Feature", "properties": props,
                           "geometry": json.loads(shapely.to_geojson(shapely.set_precision(g, 1e-7)))})
     Path(out).write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
