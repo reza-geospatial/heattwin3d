@@ -44,11 +44,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+      - run: cd qgis_plugin && zip -r ../heattwin3d_qgis.zip heattwin3d_qgis -x '*__pycache__*'
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
+          files: |
+            dist/*
+            heattwin3d_qgis.zip
           generate_release_notes: true

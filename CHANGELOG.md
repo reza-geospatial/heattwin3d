@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.3.4 – 2026-12-09
 
 - **QGIS plugin (experimental):** new `qgis_plugin/heattwin3d_qgis/` for QGIS 3.34+. Adds the LoD2 tileset as a
   tiled scene layer and the building footprints with their heat attributes, coloured with the web viewer's
   classes in 2D and extruded and coloured in the 3D map view (QGIS cannot style 3D Tiles by metadata).
   Preset for the public Ehingen (Donau) model; headless self-check `qgis_plugin/check_plugin.py`.
+- **Release:** the QGIS plugin is attached to each GitHub release as `heattwin3d_qgis.zip`.
 - **`heattwin3d footprints`:** new attribute `height_m` (height of the building mesh) for extrusion.
 - **`heattwin3d lod2`:** warns when LoD2 from another state is built with the default Baden-Württemberg
   credit and source; pass `--attribution` and `--lod2-source` for your state (#13, PR #19).
