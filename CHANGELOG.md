@@ -7,6 +7,10 @@
   classes in 2D and extruded and coloured in the 3D map view (QGIS cannot style 3D Tiles by metadata).
   Preset for the public Ehingen (Donau) model; headless self-check `qgis_plugin/check_plugin.py`.
 - **`heattwin3d footprints`:** new attribute `height_m` (height of the building mesh) for extrusion.
+- **`heattwin3d lod2`:** warns when LoD2 from another state is built with the default Baden-Württemberg
+  credit and source; pass `--attribution` and `--lod2-source` for your state (#13, PR #19).
+- **Tests:** `tools/ion_package.py` (Cesium ion upload zip) is now covered (#15, PR #18).
+- **First external contributions:** thanks to ZiadtahaM for PR #18 and #19.
 
 ## v0.3.3 – 2026-12-06
 
