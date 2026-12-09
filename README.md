@@ -11,16 +11,16 @@ CityGML buildings, ALKIS parcels, water protection zones and the municipal heat-
 OGC 3D Tiles 1.1 for CesiumJS. Every feature says where its numbers come from, how certain they are and which
 assumptions were made.**
 
-Status: **prototype v0.3.0** · Licence: **Apache-2.0** · Pilot: **Ehingen (Donau), Baden-Württemberg, real open data** ·
+Status: **prototype v0.3.4** · Licence: **Apache-2.0** · Pilot: **Ehingen (Donau), Baden-Württemberg, real open data** ·
 Output: 3D Tiles 1.1 (glTF 2.0 + `EXT_mesh_features` + `EXT_structural_metadata`), 0 errors / 0 warnings in the
 Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES module, no ion token needed ·
-Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interoperability.md))
+Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interoperability.md)), with a [QGIS plugin](qgis_plugin/)
 
 *Formerly published as `xplan3d` (v0.2.0). Renamed in v0.3.0 because the project grew from XPlanung development plans into full 3D heat planning; XPlanung remains one of its inputs.*
 
 **▶ Live demo:** [waerme-kaelte-atlas.de/3d?city=ehingen&lang=en](https://waerme-kaelte-atlas.de/3d?city=ehingen&lang=en) ·
 **Docs & tutorial:** [reza-geospatial.github.io/heattwin3d](https://reza-geospatial.github.io/heattwin3d/) ·
-**Video (91 s):** [YouTube link] · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Video:** [YouTube](https://youtube.com/shorts/kfvoVqgifd4) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 | | |
 |---|---|

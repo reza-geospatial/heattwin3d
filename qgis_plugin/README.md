@@ -16,6 +16,8 @@ print layouts and exports all work.
 
 ## Install
 
+Download `heattwin3d_qgis.zip` from the [latest release](https://github.com/reza-geospatial/heattwin3d/releases/latest), or build it:
+
 ```bash
 cd qgis_plugin && zip -r heattwin3d_qgis.zip heattwin3d_qgis
 ```

@@ -20,8 +20,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24880310
     description: "Zenodo concept DOI (all versions)"
-version: 0.3.3
-date-released: "2026-12-06"
+version: 0.3.4
+date-released: "2026-12-09"
 keywords:
   - 3D Tiles
   - CesiumJS
