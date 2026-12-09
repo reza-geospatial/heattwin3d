@@ -103,9 +103,18 @@ xvfb-run -a python3 examples/qgis/render_qgis.py 3d lod2/tileset_ellipsoid.json 
 QGIS also opened the heat-planning layers (`heat3d/network`, `probes`, `sources`, `subsurface`) as valid
 tiled scene layers.
 
+### QGIS plugin: heat data in QGIS 2D and 3D
+
+The experimental [QGIS plugin](https://github.com/reza-geospatial/heattwin3d/tree/main/qgis_plugin/) works
+around the missing metadata styling: it adds the tileset together with the building footprints exported by
+`heattwin3d footprints` (same buildings, heat attributes as QGIS fields, `height_m`), coloured like the web
+viewer in 2D and extruded and coloured in the 3D map view.
+
+![QGIS plugin, 3D map view coloured by specific heat demand](img/qgis_plugin_3d.jpg)
+
 ## Limits found in this test
 
-- QGIS 3.34: no metadata styling for tiled scenes; implicit tiling is not supported (relevant for milestone
+- QGIS 3.34: no metadata styling for tiled scenes (worked around by the QGIS plugin, see above); implicit tiling is not supported (relevant for milestone
   M3: an explicit tileset will be kept as a fallback).
 - Cesium Stories: no metadata styling for this tileset (see above).
 - 3DTilesRendererJS logs that 3D Tiles 1.1 support is limited; the extensions used here worked.

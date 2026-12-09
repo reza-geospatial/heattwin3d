@@ -42,7 +42,7 @@ Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interopera
 | **D2** | "Auditable 3D Tiles" metadata profile: `source` / `confidence` / `data_gap` on every feature, published schemas | `heattwin3d schema` | section 5, [`schema/`](schema/) |
 | **D3** | 3D heat planning: subsurface (protection zones, borehole fields per parcel), network scenario 2025–2045, heat sources, attribute enrichment of existing tilesets, B-Plan on terrain | `heattwin3d heat3d` | section 10b |
 | **Viewer** | CesiumJS module: layers, colour modes, year slider, underground view, "Why?" panels (DE/EN) | [`viewer/`](viewer/) | section 7 |
-| **Interop** | The same tileset in Cesium ion, three.js and QGIS; heat metadata read in three.js and CesiumJS; a Cesium Sandcastle | `tools/ion_package.py`, [`examples/`](examples/) | [docs/interoperability.md](docs/interoperability.md) |
+| **Interop** | The same tileset in Cesium ion, three.js and QGIS; heat metadata read in three.js and CesiumJS; a Cesium Sandcastle; a QGIS plugin with heat colours in 2D and 3D | `tools/ion_package.py`, [`examples/`](examples/), [`qgis_plugin/`](qgis_plugin/) | [docs/interoperability.md](docs/interoperability.md) |
 
 ```bash
 pip install heattwin3d                       # from PyPI
@@ -644,6 +644,7 @@ examples/       photorealistic-heat/ (heat data draped onto Google Photorealisti
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
 tools/          validate.mjs (Khronos glTF-Validator runner), ion_package.py (zip for Cesium ion upload)
+qgis_plugin/    QGIS plugin (experimental): tileset + footprints with heat attributes, styled in 2D and 3D
 docs/           documentation site (MkDocs, published to GitHub Pages): index.md,
                 tutorial-your-municipality.md, interoperability.md, img/
 ```
